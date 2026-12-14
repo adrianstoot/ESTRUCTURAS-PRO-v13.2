@@ -1,0 +1,44 @@
+.gizmo-anchor-hint {
+  position: absolute;
+  z-index: 20;
+  inset-block-start: 46px;
+  inset-inline-start: 50%;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  gap: 5px 9px;
+  padding: 5px 8px 5px 10px;
+  transform: translateX(-50%);
+  border: 1px solid #639bb7;
+  border-radius: 7px;
+  background: #122734f5;
+  color: #e6f4fb;
+  box-shadow: 0 3px 12px #11273438;
+  font: 500 11px/1.3 "Segoe UI", sans-serif;
+  pointer-events: none;
+}
+
+.gizmo-anchor-hint[hidden] { display: none; }
+.gizmo-anchor-hint strong { color: #8bdcff; }
+.gizmo-anchor-hint button {
+  min-width: 24px;
+  min-height: 21px;
+  padding: 1px 4px;
+  border: 1px solid #668491;
+  border-radius: 3px;
+  background: #193644;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.gizmo-anchor-hint button:hover,
+.gizmo-anchor-hint button:focus-visible { background: #285265; }
+
+@media (max-width: 900px) {
+  .gizmo-anchor-hint { inset-block-start: 10px; }
+}

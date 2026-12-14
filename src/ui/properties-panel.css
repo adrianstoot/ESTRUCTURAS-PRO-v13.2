@@ -1,0 +1,100 @@
+#properties-panel .panel-section.is-multiselection {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+#properties-panel .section-figure[hidden] {
+  display: none !important;
+}
+
+#properties-panel .selection-summary {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  align-content: center;
+  gap: 5px !important;
+  padding: 5px 8px;
+}
+
+.selection-summary > span {
+  color: #97adc3;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.selection-summary > strong {
+  color: #e2eaf3;
+  font-size: 16px;
+  line-height: 1.25;
+}
+
+.selection-summary > small {
+  overflow: hidden;
+  color: #97adc3;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#properties-panel .prop-row {
+  grid-template-columns: minmax(0, 108px) minmax(0, 1fr) !important;
+}
+
+#properties-panel .prop-row > span:first-child {
+  color: #b6c4d2;
+  font-size: 11px;
+  line-height: 1.25;
+}
+
+#properties-panel .prop-component-help {
+  margin: 7px 0;
+  color: #9aacbf;
+  font-size: 10.5px;
+  line-height: 1.45;
+}
+
+#properties-panel .prop-control input[type='checkbox'] {
+  appearance: auto;
+  inline-size: 16px;
+  block-size: 16px;
+  margin: 0;
+  padding: 0;
+  vertical-align: middle;
+  accent-color: #347db2;
+}
+
+#properties-panel .coordinate-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+
+#properties-panel .coordinate-grid label {
+  grid-template-columns: minmax(0, 1fr);
+  padding: 2px;
+  gap: 2px;
+  border-radius: 3px;
+}
+
+#properties-panel .coordinate-grid span {
+  padding-inline: 3px;
+  color: #b6c4d2;
+  font-size: 10px;
+  line-height: 1.35;
+  text-align: left;
+  white-space: nowrap;
+}
+
+#properties-panel .coordinate-grid input {
+  min-width: 0;
+  font-size: 10px;
+}
+
+:root[data-theme='light'] #properties-panel .prop-row > span:first-child,
+:root[data-theme='light'] #properties-panel .coordinate-grid span,
+:root[data-theme='light'] #properties-panel .selection-summary > strong {
+  color: #35434b !important;
+}
+
+:root[data-theme='light'] #properties-panel .prop-component-help,
+:root[data-theme='light'] #properties-panel .selection-summary > span,
+:root[data-theme='light'] #properties-panel .selection-summary > small {
+  color: #606e78;
+}

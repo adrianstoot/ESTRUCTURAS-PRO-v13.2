@@ -1,0 +1,452 @@
+#tut-modal-title {
+  margin: 0;
+  font-size: 15px;
+  letter-spacing: -.015em;
+}
+
+#tut-modal .tut-pane h2:focus,
+#practice-sheet-title:focus { outline: none; }
+
+#tut-modal [data-aula-icon] { vertical-align: middle; }
+#tut-modal [data-aula-icon] svg { display: inline-block; vertical-align: middle; }
+#tut-modal :is(.tut-title, #tut-close-btn, #tut-lightbox-close) svg { width: 21px; height: 21px; }
+#tut-modal .practice-worksheet-actions button { font-size: 12px; }
+#tut-modal .practice-worksheet-actions button, #tut-modal .practice-node-actions button { gap: 6px; }
+
+
+#tut-modal #tut-practice {
+  --practice-line: #d3dfe4;
+  --practice-blue: #215d7a;
+  --practice-ink: #24404e;
+  --practice-soft: #eff5f7;
+  --practice-plain: #fffefa;
+}
+
+#tut-modal #tut-practice [hidden] {
+  display: none !important;
+}
+
+.practice-route {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  padding: 0;
+  margin: 0 0 12px;
+  list-style: none;
+}
+
+.practice-route li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 10px;
+  border: 1px solid var(--practice-line);
+  border-radius: 8px;
+  color: var(--practice-ink);
+  background: var(--practice-plain);
+}
+
+.practice-route li[aria-current="step"] {
+  border-color: #8db4c5;
+  background: #e4f1f7;
+}
+
+.practice-route li i {
+  display: grid;
+  flex: 0 0 26px;
+  height: 26px;
+  place-items: center;
+  border-radius: 6px;
+  color: var(--practice-blue);
+  background: var(--practice-soft);
+  font-size: 13px;
+}
+
+.practice-route li[aria-current="step"] i { color: #fff; background: var(--practice-blue); }
+.practice-route li b, .practice-route li small { display: block; line-height: 1.22; }
+.practice-route li b { font-size: 12px; }
+.practice-route li small { margin-top: 2px; color: #4a6371; font-size: 10px; }
+
+.practice-node-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+#tut-modal .practice-node-actions button { min-height: 38px; font-size: 12px; }
+#tut-modal .practice-export-note { margin: 13px 0 0; font-size: 12px; line-height: 1.35; }
+
+.practice-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(215px, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.practice-plan {
+  min-width: 0;
+  margin: 0;
+  border: 1px solid var(--practice-line);
+  border-radius: 9px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.practice-plan-image {
+  position: relative;
+  aspect-ratio: 1250 / 736;
+  container-type: inline-size;
+  margin-top: 6px;
+}
+
+.practice-plan-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#practice-plan-markers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.practice-plan-marker {
+  transition: none;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: clamp(18px, 5cqw, 36px);
+  height: clamp(18px, 5cqw, 36px);
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid #3b6a80;
+  background: #f1f8fbe8;
+  color: #214456;
+  font: 700 clamp(10px, 2.45cqw, 15px)/1 system-ui, sans-serif;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.practice-plan-marker:hover,
+.practice-plan-marker[aria-pressed="true"] {
+  background: var(--practice-blue);
+  border-color: var(--practice-blue);
+  color: #fff;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px #3980a1;
+  z-index: 1;
+}
+
+.practice-plan figcaption {
+  display: flex;
+  justify-content: flex-end;
+  padding: 7px 10px;
+  border-top: 1px solid var(--practice-line);
+  background: var(--practice-plain);
+}
+
+.practice-node-guide,
+.practice-worksheet {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--practice-line);
+  border-radius: 9px;
+  background: var(--practice-plain);
+}
+
+.practice-node-guide {
+  align-self: stretch;
+  background: var(--practice-soft);
+}
+
+.practice-node-guide label,
+.practice-worksheet label {
+  display: block;
+  color: var(--practice-ink);
+  font-size: 13px;
+  font-weight: 680;
+}
+
+.practice-worksheet label small {
+  margin-left: .4em;
+  color: #54676e;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.practice-node-guide label {
+  margin-bottom: 16px;
+}
+
+.practice-node-guide select,
+.practice-worksheet :is(select, input, textarea) {
+  display: block;
+  width: 100%;
+  min-height: 36px;
+  color: var(--practice-ink);
+  background: #fff;
+  border: 1px solid #b2c5cf;
+  border-radius: 6px;
+  padding: 7px 9px;
+  margin-top: 5px;
+  font: 400 13px/1.45 system-ui, sans-serif;
+}
+
+.practice-worksheet textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.practice-worksheet :is(textarea, input)::placeholder {
+  color: #617680;
+  opacity: 1;
+}
+
+#tut-modal #tut-practice :is(button, select, input, textarea):focus-visible {
+  outline: 2px solid #246281;
+  outline-offset: 3px;
+}
+
+.practice-node-category {
+  display: block;
+  color: var(--practice-blue);
+  margin-bottom: 3px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.practice-node-guide h3,
+.practice-worksheet h3 {
+  color: var(--practice-ink);
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+#tut-modal .practice-node-guide p {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+#practice-return-drafts {
+  margin-top: 12px;
+}
+
+.practice-worksheet {
+  margin-top: 14px;
+}
+
+.practice-worksheet-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 13px;
+}
+
+.practice-completion {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #39525e;
+  white-space: nowrap;
+  font-size: 11px;
+}
+
+.practice-completion progress {
+  width: clamp(40px, 9vw, 110px);
+  height: 9px;
+  accent-color: var(--practice-blue);
+}
+
+.practice-form-columns,
+.practice-descriptions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.practice-descriptions {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 11px;
+}
+
+.practice-worksheet-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  align-items: center;
+  margin-top: 14px;
+}
+
+.practice-view {
+  margin-top: 16px;
+  padding: 14px;
+  background: var(--practice-soft);
+  border: 1px solid var(--practice-line);
+  border-radius: 8px;
+}
+
+.practice-view-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.practice-view h4 {
+  margin: 0;
+  color: var(--practice-ink);
+  font-size: 13px;
+}
+
+#practice-view-count {
+  margin-left: 6px;
+  color: var(--practice-blue);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+#tut-modal .practice-view p {
+  margin: 7px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #395567;
+}
+
+.practice-view-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.practice-image-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(126px, 100%), 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+#practice-render-shots {
+  display: flex;
+  overflow: auto;
+  padding: 5px;
+  margin: 4px -5px -5px;
+}
+
+#practice-render-shots:empty,
+#practice-attachments:empty,
+#practice-image-status:empty { display: none; }
+
+#practice-render-shots button,
+#practice-attachments figure {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #afc5d0;
+  background: white;
+  color: var(--practice-blue);
+  font: 650 11px/2.1 system-ui, sans-serif;
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+#practice-render-shots button {
+  flex: 0 0 110px;
+  cursor: pointer;
+}
+
+#practice-render-shots button:hover { border-color: var(--practice-blue); }
+#practice-render-shots button.is-attached {
+  border-color: #58957d;
+  color: #175a47;
+  background: #e6f4ec;
+  cursor: default;
+}
+
+.practice-view button:disabled:not(.is-attached) { opacity: .6; cursor: default; }
+.practice-image-strip img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #eef2f4;
+  border-bottom: 1px solid var(--practice-line);
+}
+
+#practice-attachments button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #984433;
+  font: inherit;
+  cursor: pointer;
+}
+
+#practice-attachments button:focus-visible { outline-offset: -2px !important; }
+#practice-attachments figure > button { display: block; width: 100%; cursor: zoom-in; }
+#practice-attachments figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2px 8px;
+}
+#practice-attachments figcaption button:hover { text-decoration: underline; }
+#practice-attachments:not(:empty)::before {
+  content: "Adjuntas a la entrega";
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--practice-line);
+  padding-top: 10px;
+  color: var(--practice-ink);
+  font: 650 12px/1.3 system-ui, sans-serif;
+}
+
+.practice-secondary-button {
+  color: var(--practice-blue);
+  border: 1px solid var(--practice-line);
+  border-radius: 5px;
+  background: #fff;
+  cursor: pointer;
+  padding: 6px 9px;
+  font: 650 12px/1.3 system-ui, sans-serif;
+}
+
+.practice-secondary-button:not(:disabled):hover {
+  border-color: var(--practice-blue);
+}
+
+#tut-modal .practice-worksheet-actions :is(.tut-action-primary, .practice-secondary-button) {
+  min-height: 34px;
+}
+
+#tut-modal .practice-worksheet-actions button:disabled {
+  opacity: .55;
+  cursor: default;
+}
+
+#practice-feedback {
+  color: #425f6d;
+  font-size: 11px;
+}
+
+@media (max-width: 1000px) {
+  .practice-descriptions { grid-template-columns: 1fr; }
+  .practice-worksheet textarea { min-height: 72px; }
+}
+
+@media (max-width: 760px) {
+  .practice-overview,
+  .practice-form-columns { grid-template-columns: 1fr; }
+  .practice-node-guide { grid-row: 1; }
+  .practice-node-guide, .practice-worksheet { padding: 12px; }
+}
+
+@media (max-width: 540px) {
+  .practice-worksheet-heading { flex-wrap: wrap; }
+  .practice-route { gap: 4px; }
+  .practice-route li { gap: 4px; padding: 6px 4px; }
+  .practice-route li i { flex-basis: 21px; height: 22px; font-size: 11px; }
+  .practice-route li small { display: none; }
+}
